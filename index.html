@@ -219,7 +219,7 @@ figure figcaption{position:relative;font-size:26px;color:var(--hell);margin-top:
    dauer = Sekunden pro Meldung (Standard: 13)
    ===================================================================== */
 const STANDARD_DAUER = 13;
-const SONG_ANKUENDIGEN = true;   // letzte Meldung "Weltpremiere" zeigen? false = weglassen
+const SONG_ANKUENDIGEN = true;   // letzte Meldung (Gerücht über Rausch&Bart) zeigen? false = weglassen
 
 const MELDUNGEN = [
   { art:'vorspann', dauer:7,
@@ -294,10 +294,10 @@ const MELDUNGEN = [
     kopf:'13 Turniere, 13 Mal dabei gewesen',
     zahlen:[['13','Teilnahmen'],['13:0','in der dritten Halbzeit'],['2011','zuletzt alle pünktlich']] },
 
-  { tag:'Jetzt mitspielen', dauer:20, qr:'img/qr-arcade.png',
-    kopf:'RB Arcade: wer schafft mehr als Wegi?',
-    sub:'Der Ferscherlkönig hält bei null Toren. Code scannen und es besser machen.',
-    notiz:'lluckers.github.io/rb-arcade' },
+  { tag:'Geheimsache',
+    kopf:'Vorstand kündigt Überraschung an',
+    sub:'Die Details bleiben unter Verschluss. Bekannt ist nur: Sie kommt heute Abend, und sie hat mehr Trainingseinheiten hinter sich als der Kader.',
+    zahlen:[['0','Details bekannt'],['1','Überraschung'],['100 %','Handy-Akku empfohlen']] },
 
   { tag:'Spielerkarte',
     kopf:'Der Polizzen-Imker',
@@ -339,12 +339,12 @@ const MELDUNGEN = [
 
   { tag:'Spielerkarte',
     kopf:'Der stille Admin',
-    sub:'Lux hat die RB Arcade gebaut und dazu Folgendes gesagt: „…“ Im Hauptberuf sorgt er dafür, dass am Ende alle zur Ruhe kommen.' },
+    sub:'Lux sitzt seit Wochen an etwas und hat dazu Folgendes gesagt: „…“ Im Hauptberuf sorgt er dafür, dass am Ende alle zur Ruhe kommen.' },
 
-  { tag:'Neu im Netz', dauer:20, qr:'img/qr-arcade.png',
-    kopf:'Die RB Arcade ist online',
-    sub:'Ein Spiel für jeden im Kader, ein Wappen, null Trainings. Code scannen, spielen und den Bestwert in die Gruppe schicken.',
-    notiz:'lluckers.github.io/rb-arcade' },
+  { tag:'In eigener Sache',
+    kopf:'Bitte nach der Sendung sitzen bleiben',
+    sub:'Die Redaktion darf nichts verraten. Nur so viel: Handy griffbereit halten und die Daumen aufwärmen.',
+    notiz:'Wer jetzt schon fragt, was kommt, zahlt die nächste Runde.' },
 
   { tag:'Archiv', bild:'img/mittelalter.jpg', quer:true,
     kopf:'Videobeweis: Erben schon im Mittelalter aktiv',
@@ -381,9 +381,9 @@ const MELDUNGEN = [
     sub:'Auf den Plätzen: #kommtzeitkommtbart, #sexyerben und #bmw. Warum #bmw, weiß in der Redaktion niemand mehr.',
     zahlen:[['240','Follower'],['12','davon wach']] },
 
-  { song:true, tag:'Gleich im Programm',
-    kopf:'Weltpremiere: Rausch&Bart melden sich zurück',
-    sub:'Neue Singles. Zwei Jahre nach der Vereinshymne, erstmals mit ehrlichem Text.' },
+  { song:true, tag:'Gerüchteküche',
+    kopf:'Rausch&Bart wieder im Studio gesichtet',
+    sub:'Zwei Jahre nach der Vereinshymne mehren sich die Hinweise. Das Management: „Kein Kommentar.“ Die Nachbarn: „Bitte leiser.“' },
 ];
 
 const TICKER = [
@@ -409,7 +409,8 @@ const TICKER = [
   'Elefant besteht Medizincheck, Coach Miniskus nicht',
   'Haubis meldet Semmel-Engpass nach Krisensitzung',
   'Kevin lässt grüßen – Absender weiter unbekannt',
-  'RB Arcade online: lluckers.github.io/rb-arcade',
+  'Vorstand rät: Handy-Akku für später aufheben',
+  'Rausch&Bart: Management dementiert nichts',
   'Dauerbrenner zahlt',
   '#kommtzeitkommtbart',
 ];
@@ -506,7 +507,7 @@ function baue(m){
   }
   let grafik = '';
   if (m.bild) grafik = `<figure class="foto${m.quer ? ' quer' : ''}"><div class="rahmen"><img src="${m.bild}" alt=""></div><figcaption>Quelle: @rauschebartserben</figcaption></figure>`;
-  if (m.qr) grafik = `<figure class="foto qr"><div class="rahmen"><img src="${m.qr}" alt="QR-Code zur RB Arcade"></div><figcaption>Handykamera draufhalten</figcaption></figure>`;
+  if (m.qr) grafik = `<figure class="foto qr"><div class="rahmen"><img src="${m.qr}" alt="QR-Code"></div><figcaption>Handykamera draufhalten</figcaption></figure>`;
   if (m.art === 'knie') grafik = knieGrafik();
   if (m.art === 'taktik') grafik = taktikGrafik();
   s.className = 'seg' + (grafik ? ' mit-bild' : '') + (m.eil ? ' eil' : '');
