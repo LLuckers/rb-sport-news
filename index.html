@@ -112,6 +112,7 @@ figure.foto .rahmen{position:relative}
 figure.foto .rahmen::before{content:"";position:absolute;inset:26px -26px -26px 26px;background:var(--gelb)}
 figure.foto img{position:relative;display:block;width:520px;height:650px;object-fit:cover}
 figure.foto.quer img{height:420px}
+figure.foto.qr img{height:520px;object-fit:contain;background:#fff;image-rendering:pixelated}
 figure figcaption{position:relative;font-size:26px;color:var(--hell);margin-top:40px;font-variation-settings:"wdth" 90}
 
 /* Knie-Kreislauf */
@@ -293,6 +294,11 @@ const MELDUNGEN = [
     kopf:'13 Turniere, 13 Mal dabei gewesen',
     zahlen:[['13','Teilnahmen'],['13:0','in der dritten Halbzeit'],['2011','zuletzt alle pünktlich']] },
 
+  { tag:'Jetzt mitspielen', dauer:20, qr:'img/qr-arcade.png',
+    kopf:'RB Arcade: wer schafft mehr als Wegi?',
+    sub:'Der Ferscherlkönig hält bei null Toren. Code scannen und es besser machen.',
+    notiz:'lluckers.github.io/rb-arcade' },
+
   { tag:'Spielerkarte',
     kopf:'Der Polizzen-Imker',
     zeilen:[['Beruf','versichert alles ausser den Sieg'],['Beziehungsstatus','Biene. Fix.'],['Brille','nur noch dienstlich'],['Früher','beim Feiern eingeschlafen'],['Heute','hellwach, sagt Klaus']] },
@@ -335,10 +341,10 @@ const MELDUNGEN = [
     kopf:'Der stille Admin',
     sub:'Lux hat die RB Arcade gebaut und dazu Folgendes gesagt: „…“ Im Hauptberuf sorgt er dafür, dass am Ende alle zur Ruhe kommen.' },
 
-  { tag:'Neu im Netz',
+  { tag:'Neu im Netz', dauer:20, qr:'img/qr-arcade.png',
     kopf:'Die RB Arcade ist online',
-    sub:'Ein Spiel für jeden im Kader, ein Wappen, null Trainings. Jetzt am Handy spielen und den Bestwert in die Gruppe schicken.',
-    zeilen:[['Adresse','lluckers.github.io/rb-arcade']] },
+    sub:'Ein Spiel für jeden im Kader, ein Wappen, null Trainings. Code scannen, spielen und den Bestwert in die Gruppe schicken.',
+    notiz:'lluckers.github.io/rb-arcade' },
 
   { tag:'Archiv', bild:'img/mittelalter.jpg', quer:true,
     kopf:'Videobeweis: Erben schon im Mittelalter aktiv',
@@ -500,6 +506,7 @@ function baue(m){
   }
   let grafik = '';
   if (m.bild) grafik = `<figure class="foto${m.quer ? ' quer' : ''}"><div class="rahmen"><img src="${m.bild}" alt=""></div><figcaption>Quelle: @rauschebartserben</figcaption></figure>`;
+  if (m.qr) grafik = `<figure class="foto qr"><div class="rahmen"><img src="${m.qr}" alt="QR-Code zur RB Arcade"></div><figcaption>Handykamera draufhalten</figcaption></figure>`;
   if (m.art === 'knie') grafik = knieGrafik();
   if (m.art === 'taktik') grafik = taktikGrafik();
   s.className = 'seg' + (grafik ? ' mit-bild' : '') + (m.eil ? ' eil' : '');
