@@ -1,0 +1,623 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>RB Sport News</title>
+<style>
+:root{
+  --schwarz:#000;
+  --weiss:#fff;
+  --gelb:#ffd90f;
+  --rot:#e10600;
+  --kohle:#1c1c1c;
+  --linie:#3a3a3a;
+  --hell:#e6e6e6;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:var(--schwarz);overflow:hidden}
+body{
+  font-family:"Bahnschrift","DIN Alternate","Arial Narrow","Roboto Condensed",Arial,sans-serif;
+  color:var(--weiss);
+}
+#buehne{
+  position:absolute;left:50%;top:50%;
+  width:1920px;height:1080px;
+  background:var(--schwarz);overflow:hidden;
+}
+
+/* Kopfzeile */
+#kopf{
+  position:absolute;left:0;top:0;width:100%;height:124px;
+  display:flex;align-items:center;gap:28px;padding:0 56px;
+  border-bottom:6px solid var(--gelb);
+}
+#kopf .wappen{width:92px;height:92px;border-radius:50%}
+#kopf .marke{display:flex;flex-direction:column;line-height:1}
+#kopf .sterne{color:var(--gelb);font-size:22px;letter-spacing:6px;margin-bottom:4px}
+#kopf .name{
+  font-size:58px;font-weight:700;font-stretch:75%;
+  font-variation-settings:"wdth" 75,"wght" 700;text-transform:uppercase;letter-spacing:.01em;
+}
+#kopf .ort{margin-left:auto;font-size:30px;color:var(--hell);font-variation-settings:"wdth" 87}
+#kopf .live{
+  display:flex;align-items:center;gap:12px;
+  background:var(--rot);color:var(--weiss);
+  font-size:30px;font-weight:700;text-transform:uppercase;padding:8px 20px 6px;
+}
+#kopf .live i{width:16px;height:16px;border-radius:50%;background:var(--weiss);animation:blink 1.4s steps(2,start) infinite}
+#uhr{font-size:54px;font-weight:700;font-variation-settings:"wdth" 80,"wght" 700;min-width:150px;text-align:right}
+@keyframes blink{to{visibility:hidden}}
+
+/* Inhalt */
+#inhalt{position:absolute;left:0;top:124px;width:100%;height:852px}
+.seg{
+  position:absolute;inset:0;padding:54px 90px 50px;
+  display:grid;grid-template-columns:minmax(0,1fr);gap:80px;align-items:center;
+}
+.seg.mit-bild{grid-template-columns:minmax(0,1fr) 540px}
+.seg .text{height:100%;overflow:hidden;display:flex;flex-direction:column;justify-content:center;align-items:flex-start}
+.tag{
+  display:inline-block;background:var(--gelb);color:var(--schwarz);
+  font-size:34px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;
+  padding:8px 22px 5px;margin-bottom:26px;
+}
+.seg.eil .tag{background:var(--rot);color:var(--weiss)}
+h1{
+  font-size:132px;line-height:.95;font-weight:700;
+  font-variation-settings:"wdth" 75,"wght" 700;font-stretch:75%;
+  text-transform:uppercase;letter-spacing:-.005em;
+  position:relative;text-wrap:balance;
+}
+.sub{
+  font-size:46px;line-height:1.25;color:var(--hell);
+  font-variation-settings:"wdth" 90,"wght" 400;
+  margin-top:28px;max-width:44ch;
+}
+.notiz{
+  font-size:36px;line-height:1.3;color:var(--hell);
+  font-variation-settings:"wdth" 90;margin-top:30px;max-width:46ch;
+  border-left:8px solid var(--gelb);padding-left:24px;
+}
+
+/* Zahlen */
+.zahlen{display:flex;gap:84px;margin-top:38px}
+.zahlen div{display:flex;flex-direction:column}
+.zahlen b{
+  font-size:176px;line-height:.9;color:var(--gelb);
+  font-variation-settings:"wdth" 75,"wght" 700;font-stretch:75%;
+}
+.zahlen span{font-size:34px;color:var(--weiss);margin-top:10px;font-variation-settings:"wdth" 87;max-width:11em;line-height:1.15}
+
+/* Balken */
+.balken{width:100%;margin-top:38px;display:grid;grid-template-columns:auto minmax(0,1fr) 190px;gap:20px 30px;align-items:center}
+.balken .lab{font-size:40px;font-variation-settings:"wdth" 87;white-space:nowrap}
+.balken .spur{height:46px;background:var(--kohle)}
+.balken .fuell{height:100%;width:0;background:var(--gelb);transition:width 1.4s cubic-bezier(.2,.7,.2,1)}
+.balken .wert{font-size:60px;font-weight:700;color:var(--gelb);text-align:right;font-variation-settings:"wdth" 75,"wght" 700}
+
+/* Tabelle und Liste */
+.zeilen{width:100%;margin-top:30px}
+.zeilen div{display:flex;justify-content:space-between;align-items:baseline;gap:40px;padding:15px 0 11px;border-bottom:2px solid var(--linie)}
+.zeilen .l{font-size:46px;font-weight:700;font-variation-settings:"wdth" 82,"wght" 700}
+.zeilen .r{font-size:44px;color:var(--gelb);text-align:right;font-variation-settings:"wdth" 87}
+ol.punkte{list-style:none;margin-top:26px;counter-reset:p;columns:2;column-gap:90px;width:100%}
+ol.punkte li{counter-increment:p;font-size:50px;padding:10px 0;font-variation-settings:"wdth" 85;break-inside:avoid;display:flex;gap:24px}
+ol.punkte li::before{content:counter(p);color:var(--gelb);font-weight:700;min-width:1.1em}
+
+/* Bild */
+figure{position:relative;width:520px;justify-self:end}
+figure.foto .rahmen{position:relative}
+figure.foto .rahmen::before{content:"";position:absolute;inset:26px -26px -26px 26px;background:var(--gelb)}
+figure.foto img{position:relative;display:block;width:520px;height:650px;object-fit:cover}
+figure.foto.quer img{height:420px}
+figure figcaption{position:relative;font-size:26px;color:var(--hell);margin-top:40px;font-variation-settings:"wdth" 90}
+
+/* Knie-Kreislauf */
+.kreis{position:relative;width:560px;height:620px}
+.kreis svg{position:absolute;inset:0}
+.kreis .knoten{
+  position:absolute;width:236px;height:66px;margin:-33px 0 0 -118px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:28px;white-space:nowrap;font-weight:700;font-variation-settings:"wdth" 78,"wght" 700;
+  border:3px solid var(--linie);background:var(--schwarz);color:var(--hell);
+}
+.kreis .knoten.an{background:var(--gelb);border-color:var(--gelb);color:var(--schwarz)}
+.kreis .mitte{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);text-align:center}
+.kreis .mitte small{display:block;font-size:28px;color:var(--hell)}
+.kreis .mitte b{display:block;font-size:104px;line-height:1;color:var(--gelb);font-variation-settings:"wdth" 75,"wght" 700}
+
+/* Dementi */
+.stempel{
+  position:absolute;left:34%;top:50%;
+  transform:translateY(-50%) rotate(-9deg) scale(2.2);opacity:0;
+  border:12px solid var(--rot);color:var(--rot);background:rgba(0,0,0,.82);
+  font-size:150px;line-height:1;padding:14px 40px 4px;letter-spacing:.04em;
+  transition:transform .25s cubic-bezier(.2,1.4,.4,1),opacity .12s;
+}
+.dementi .stempel{opacity:1;transform:translateY(-50%) rotate(-9deg) scale(1)}
+.dementi h1 .zeile{color:#6d6d6d;text-decoration:line-through;text-decoration-color:var(--rot);text-decoration-thickness:10px}
+
+/* Vorspann */
+.seg.vorspann{grid-template-columns:1fr;justify-items:center;text-align:center}
+.seg.vorspann .text{align-items:center}
+.seg.vorspann img{width:400px;height:400px;border-radius:50%;margin-bottom:34px}
+.seg.vorspann .sterne{color:var(--gelb);font-size:64px;letter-spacing:22px;margin:0 0 14px 22px}
+.seg.vorspann h1{font-size:150px}
+.seg.vorspann .sub{max-width:none;margin-top:16px}
+
+/* Wischer */
+#wisch{position:absolute;left:0;top:124px;width:100%;height:852px;background:var(--gelb);transform:translateX(-101%);pointer-events:none}
+
+/* Laufband */
+#band{position:absolute;left:0;bottom:0;width:100%;height:104px;background:var(--gelb);color:var(--schwarz);display:flex;align-items:stretch;overflow:hidden}
+#band .schild{
+  flex:none;background:var(--schwarz);color:var(--weiss);
+  display:flex;align-items:center;padding:0 34px;margin:14px 0 14px 56px;
+  font-size:36px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;z-index:2;
+}
+#band .lauf{flex:1;overflow:hidden;display:flex;align-items:center}
+#band .spur{display:flex;white-space:nowrap;font-size:46px;font-weight:600;font-variation-settings:"wdth" 85,"wght" 600;will-change:transform}
+#band .spur span{padding-right:0}
+#fortschritt{position:absolute;left:0;bottom:104px;height:6px;background:var(--weiss);width:0}
+
+/* Start */
+#start{
+  position:absolute;inset:0;background:var(--schwarz);z-index:20;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:30px;text-align:center;
+}
+#start img{width:300px;height:300px;border-radius:50%}
+#start button{
+  font:inherit;font-size:54px;font-weight:700;text-transform:uppercase;letter-spacing:.03em;
+  background:var(--gelb);color:var(--schwarz);border:0;padding:22px 54px 16px;cursor:pointer;
+}
+#start button:focus-visible{outline:6px solid var(--weiss);outline-offset:6px}
+#start p{font-size:30px;color:var(--hell);line-height:1.5}
+#start kbd{font:inherit;border:2px solid var(--linie);padding:2px 12px;color:var(--weiss)}
+#pause{position:absolute;right:56px;top:150px;background:var(--weiss);color:var(--schwarz);font-size:30px;font-weight:700;padding:8px 20px 5px;text-transform:uppercase;display:none;z-index:5}
+.pausiert #pause{display:block}
+.pausiert #band .spur{animation-play-state:paused !important}
+
+@media (prefers-reduced-motion:reduce){
+  #kopf .live i{animation:none}
+  .balken .fuell{transition:none}
+}
+</style>
+</head>
+<body>
+<div id="buehne">
+  <header id="kopf">
+    <img class="wappen" src="img/logo.jpg" alt="Wappen Rauschebarts Erben">
+    <div class="marke"><span class="sterne">★★★</span><span class="name">RB Sport News</span></div>
+    <div class="ort">Live von der Jahreshauptversammlung</div>
+    <div class="live"><i></i>Live</div>
+    <div id="uhr">20:15</div>
+  </header>
+
+  <main id="inhalt"></main>
+  <div id="wisch"></div>
+  <div id="pause">Pause</div>
+
+  <div id="fortschritt"></div>
+  <footer id="band">
+    <div class="schild">Ticker</div>
+    <div class="lauf"><div class="spur" id="spur"></div></div>
+  </footer>
+
+  <div id="start">
+    <img src="img/logo.jpg" alt="">
+    <button id="los" autofocus>Sendung starten</button>
+    <p><kbd>Leertaste</kbd> Pause &nbsp; <kbd>←</kbd> <kbd>→</kbd> blättern &nbsp; <kbd>F</kbd> Vollbild &nbsp; <kbd>M</kbd> Ton an/aus</p>
+  </div>
+</div>
+
+<script>
+/* =====================================================================
+   INHALT – hier kannst du Meldungen ändern, löschen oder ergänzen.
+   dauer = Sekunden pro Meldung (Standard: 13)
+   ===================================================================== */
+const STANDARD_DAUER = 13;
+const SONG_ANKUENDIGEN = true;   // letzte Meldung "Weltpremiere" zeigen? false = weglassen
+
+const MELDUNGEN = [
+  { art:'vorspann', dauer:7,
+    kopf:'RB Sport News',
+    sub:'Die Sendung zur Jahreshauptversammlung 2026' },
+
+  { eil:true, tag:'Eilmeldung',
+    kopf:'Einziges Training des Jahres abgesagt',
+    sub:'Für den Hallenkick vor der Jahreshauptversammlung gab es drei Zusagen. Der Vorstand spricht von einem „soliden Wert im Jahresvergleich“.',
+    zahlen:[['3','Zusagen'],['0/1','Einheiten absolviert'],['100 %','Ausfallquote']] },
+
+  { tag:'Umfrage',
+    kopf:'Warum warst du nicht beim Training?',
+    balken:[['„Welches Training?“',44],['„Muss mich für die JHV schonen“',31],['„Dachte, das war ein Scherz“',13],['„Miniskus“ (der Coach)',12]],
+    notiz:'Befragt wurden alle, die erreichbar waren. Also drei.' },
+
+  { eil:true, tag:'Eilmeldung',
+    kopf:'Schwarze Kabelrolle gestohlen',
+    sub:'Der Legionär war nur kurz Jause holen. Die Polizei bittet um Hinweise. Verdächtig sind alle, die gerade unschuldig pfeifen.' },
+
+  { tag:'Spielerkarte',
+    kopf:'Der Ferscherlkönig',
+    zahlen:[['214','Versuche mit der Ferse'],['0','Tore'],['3x','Trinktempo des Kaders']],
+    notiz:'Gutachten der Fersenkommission zu Wegi: „Technisch einwandfrei. Nur das Tor steht jedes Mal woanders.“' },
+
+  { tag:'Spielerkarte',
+    kopf:'Die Lebensversicherung',
+    balken:[['Anteil Tobi an allen Toren',96],['Siegchance mit Tobi',87],['Siegchance ohne Tobi',0]],
+    notiz:'Der Vorstand prüft, Tobi zu klonen. Die Ethikkommission: „Bitte ja.“' },
+
+  { art:'knie', dauer:16, tag:'Knie-Ticker',
+    kopf:'Coach Miniskus kündigt Comeback an',
+    sub:'Der OP-Termin wurde vorsorglich reserviert. Der Kreislauf gilt als einziges funktionierendes System im Verein.' },
+
+  { tag:'Spielerkarte',
+    kopf:'Coach Miniskus',
+    zahlen:[['1.','Platz auf jeder Tanzfläche'],['11','Zwergenkicker hören auf ihn'],['0','Knie in Reserve']],
+    notiz:'Schüdi lobt die Trainingsbeteiligung seiner Zwergenkicker: „Die kommen wenigstens.“ Hauptberuflich bleibt er dem Haubis treu.' },
+
+  { tag:'Geschichte', bild:'img/otto.jpg',
+    kopf:'Historiker bestätigen: letzter Pflichtsieg 1865',
+    sub:'Kapitän Otto Heinrich Rauschbart führte die Bärte damals gegen Brigg Town FC zum Sieg. Seither befindet sich der Verein in der Aufbauphase.' },
+
+  { tag:'Legende',
+    kopf:'Haubis-Gipfel: Kader beim Frühstück zusammentelefoniert',
+    sub:'Ybbs, in aller Früh: Nach mehreren Absagen wurde das halbe Telefonbuch durchgerufen.',
+    zahlen:[['45','Minuten, bis Karl da war'],['2','Einsätze von Karl'],['1','bester Tormann der Vereinsgeschichte']] },
+
+  { art:'taktik', tag:'Taktik',
+    kopf:'Coach stellt neue Spielidee vor',
+    zeilen:[['Plan A','Ball zu Tobi'],['Plan B','Ball zu Tobi'],['Plan C','Wegi, Ferse (nur zur Unterhaltung)']] },
+
+  { tag:'Spielerkarte',
+    kopf:'Der Dauerbrenner',
+    zahlen:[['24/7','Dienst in der Hafnerei'],['110 dB','Lachen über eigene Witze'],['1','Hotel als Wohnadresse']],
+    notiz:'Hauptsponsor Bicka verlängert. Einzige Bedingung im Vertrag: „Bitte gewinnt einmal.“' },
+
+  { tag:'Transfermarkt', bild:'img/elefant.jpg',
+    kopf:'Neuzugang sagt fürs Training zu',
+    sub:'Der Elefant ist die vierte Zusage des Jahres. Das Training bleibt trotzdem abgesagt: Die Halle ist zu klein.' },
+
+  { tag:'Transfermarkt',
+    kopf:'Markus um vier Uhr früh verpflichtet',
+    sub:'Die Vertragsgespräche fanden beim Fritz statt. Nach zwei Einsätzen gilt der Neuzugang bereits als Stammspieler.' },
+
+  { tag:'Spielerkarte',
+    kopf:'Der Bobo-Baumeister',
+    sub:'Gery saniert im Siebten den Familienbetrieb. Aus Rotlicht wird Co-Working, aus der Bar eine Hafermilch-Bar.',
+    zahlen:[['7.','Bezirk, wo sonst'],['3','Lastenräder im Plan'],['0','Parkplätze']] },
+
+  { tag:'Bilanz',
+    kopf:'13 Turniere, 13 Mal dabei gewesen',
+    zahlen:[['13','Teilnahmen'],['13:0','in der dritten Halbzeit'],['2011','zuletzt alle pünktlich']] },
+
+  { tag:'Spielerkarte',
+    kopf:'Der Polizzen-Imker',
+    zeilen:[['Beruf','versichert alles ausser den Sieg'],['Beziehungsstatus','Biene. Fix.'],['Brille','nur noch dienstlich'],['Früher','beim Feiern eingeschlafen'],['Heute','hellwach, sagt Klaus']] },
+
+  { tag:'Verband',
+    kopf:'FIVA: Jahrhunderttitel bleibt bei den Erben',
+    sub:'Bester Klub des 20. Jahrhunderts, gegründet 2011. Die FIVA sieht darin „keinen Widerspruch“. Das 21. Jahrhundert wird noch geprüft.' },
+
+  { tag:'Spielerkarte',
+    kopf:'Der Legionär',
+    zahlen:[['1','echter Profi im Kader'],['3x','täglich geduscht'],['0','Kabelrollen übrig']],
+    notiz:'Bensch spielt als Einziger noch in einer Kampfmannschaft. Im Yspertal spricht man von einem Leihgeschäft.' },
+
+  { tag:'Marktwerte',
+    kopf:'Kaderwert fällt unter eine Kiste Bier',
+    zeilen:[['Die Lebensversicherung','unverkäuflich'],['Der Ferscherlkönig','1 Ferse, kaum Tore drauf'],['Coach Miniskus','1 Knie, generalüberholt'],['Der Elefant','ablösefrei'],['Restlicher Kader','1 Kiste Bier (leer)']] },
+
+  { tag:'Fahndung',
+    kopf:'Wer ist Kevin?',
+    sub:'Er grüßte bei der Weihnachtsfeier freundlich, niemand kannte ihn. Der Verein bittet um sachdienliche Hinweise.' },
+
+  { tag:'Spielerkarte',
+    kopf:'Der Hauptmieter',
+    sub:'Nach einer Ewigkeit in derselben WG ist Kay der Aufstieg gelungen. Der Verein gratuliert zum größten Erfolg der Saison.',
+    zahlen:[['1','WG seit Menschengedenken'],['2','Berufe: Architekt und Kellner'],['28 mm','Reifenbreite']] },
+
+  { tag:'Werbung', bild:'img/actionfigur.jpg',
+    kopf:'Neu: die RB-Erben-Actionfigur',
+    sub:'Mit Bier und Zigaretten. Knie nicht beweglich. Ferse trifft nicht. Tobi separat erhältlich.' },
+
+  { tag:'Spielerkarte',
+    kopf:'Der Slow-Capone',
+    sub:'Dronca übernimmt mit der Blasmusik die Vereinshymne. Die Redaktion hat ihm die Nachricht gestern geschickt. Die Reaktion wird für morgen erwartet.' },
+
+  { tag:'Aussichten',
+    kopf:'Die Lage für heute Abend',
+    zeilen:[['Durst','hoch'],['Laufbereitschaft','gering'],['Ausreden','örtlich gehäuft'],['Kondition','Nebel, Sicht unter 10 Minuten'],['Stimmung','heiter, später feucht']] },
+
+  { tag:'Spielerkarte',
+    kopf:'Der stille Admin',
+    sub:'Lux hat die RB Arcade gebaut und dazu Folgendes gesagt: „…“ Im Hauptberuf sorgt er dafür, dass am Ende alle zur Ruhe kommen.' },
+
+  { tag:'Neu im Netz',
+    kopf:'Die RB Arcade ist online',
+    sub:'Ein Spiel für jeden im Kader, ein Wappen, null Trainings. Jetzt am Handy spielen und den Bestwert in die Gruppe schicken.',
+    zeilen:[['Adresse','lluckers.github.io/rb-arcade']] },
+
+  { tag:'Archiv', bild:'img/mittelalter.jpg', quer:true,
+    kopf:'Videobeweis: Erben schon im Mittelalter aktiv',
+    sub:'Die Aufnahmen „from the very beginning“ zeigen einen Angriff über die Flanke. Auch damals ist keine Trainingsbeteiligung überliefert.' },
+
+  { tag:'Spielerkarte',
+    kopf:'Der Rutenhalter',
+    zeilen:[['Motto','Krumme Ruten im Minutentakt'],['Fangquote','wie die Torquote'],['Spezialität','gemeine Spitznamen'],['Studium','Plastik. Wirklich.']] },
+
+  { tag:'Jahreshauptversammlung',
+    kopf:'Die Tagesordnung im Überblick',
+    punkte:['Begrüßung','Bier','Bericht des Coach (Knie)','Bier','Entlastung der Ferse','Allfälliges','Bier','Neuwahl von Tobi zu Tobi'] },
+
+  { tag:'Spielerkarte',
+    kopf:'Das Inventar',
+    sub:'Bei der Inventur im Wirtshaus wurde Schmölli wieder mitgezählt: Stühle 40, Tische 12, Schmölli 1. Warum er da ist, weiß weiterhin niemand.' },
+
+  { tag:'Messung', bild:'img/aura.jpg',
+    kopf:'Aura beim Einlaufen: 10 von 10',
+    sub:'Nach dem Anpfiff fiel der Wert auf 2. Experten empfehlen dem Verein, künftig nur noch einzulaufen.' },
+
+  { tag:'Spielerkarte',
+    kopf:'Der Scheiben-Sheriff',
+    zahlen:[['110 %','Einsatz bei allem'],['1','Riesenburger bezwungen'],['USA','Reichweite der Scheibe']],
+    notiz:'Koch kennt nur zwei Gänge: Vollgas und Schlafen. Dazwischen ist er der netteste Mensch im Kader.' },
+
+  { art:'dementi', eil:true, tag:'Eilmeldung',
+    kopf:'Ferscherlkönig trifft mit der Ferse',
+    sub:'Der Ball soll die Linie klar überschritten haben. Augenzeugen sprechen von einem historischen Moment.',
+    korrektur:'Korrektur: Die Meldung war falsch. Die Redaktion entschuldigt sich bei allen, die kurz Hoffnung hatten.' },
+
+  { tag:'Netzwelt',
+    kopf:'Hashtag des Jahres: #lebenvordemsterben',
+    sub:'Auf den Plätzen: #kommtzeitkommtbart, #sexyerben und #bmw. Warum #bmw, weiß in der Redaktion niemand mehr.',
+    zahlen:[['240','Follower'],['12','davon wach']] },
+
+  { song:true, tag:'Gleich im Programm',
+    kopf:'Weltpremiere: Rausch&Bart melden sich zurück',
+    sub:'Neue Singles. Zwei Jahre nach der Vereinshymne, erstmals mit ehrlichem Text.' },
+];
+
+const TICKER = [
+  'Training abgesagt: nur drei Zusagen',
+  'Schwarze Kabelrolle weiter verschwunden – Legionär: „I war nur Jausn holn“',
+  'Coach Miniskus: „Das Knie fühlt sich gut an“ – Ärzte in Alarmbereitschaft',
+  'Ferscherlkönig kündigt an: „Heuer mach ich eins mit der Ferse“',
+  'Lebensversicherung kurz am Buffet – Wettanbieter setzen Quote auf Sieg aus',
+  'Dauerbrenner lacht über eigenen Witz – Messgeräte schlagen aus',
+  'Inventur abgeschlossen: Stühle 40, Tische 12, Schmölli 1',
+  'Hauptmieter verlängert WG-Vertrag um weitere 15 Jahre',
+  'Rutenhalter meldet Fang des Jahres: ein Ball im Tor',
+  'Scheiben-Sheriff fordert Zulassung von Scheiben im Strafraum',
+  'Polizzen-Imker in der Rauchpause – Rückkehr offen',
+  'Bobo-Baumeister plant Vereinsheim mit Hafermilch-Bar',
+  'Slow-Capone lacht jetzt über die Eilmeldung von vorhin',
+  'Stiller Admin zum Zustand des Kaders: „Beruflich interessant“',
+  'Marktwert des Kaders erstmals unter einer Kiste Bier',
+  'FIVA gratuliert zum Jahrhunderttitel',
+  'Trainingslager 2027: Wirt bestätigt Reservierung',
+  'Gerücht: Spieler beim Laufen gesehen – Verein dementiert',
+  'Otto Heinrich Rauschbart (†) laut Leistungstest weiterhin fitter als der Kader',
+  'Elefant besteht Medizincheck, Coach Miniskus nicht',
+  'Haubis meldet Semmel-Engpass nach Krisensitzung',
+  'Kevin lässt grüßen – Absender weiter unbekannt',
+  'RB Arcade online: lluckers.github.io/rb-arcade',
+  'Dauerbrenner zahlt',
+  '#kommtzeitkommtbart',
+];
+
+/* =====================================================================
+   Ab hier Technik
+   ===================================================================== */
+const $ = s => document.querySelector(s);
+const inhalt = $('#inhalt'), wisch = $('#wisch'), buehne = $('#buehne');
+const ruhig = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const liste = MELDUNGEN.filter(m => SONG_ANKUENDIGEN || !m.song);
+let nr = 0, uhrwerk = null, nebenuhren = [], pausiert = false, laeuft = false;
+
+function skaliere(){
+  const s = Math.min(innerWidth/1920, innerHeight/1080);
+  buehne.style.transform = `translate(-50%,-50%) scale(${s})`;
+}
+addEventListener('resize', skaliere); skaliere();
+
+function tick(){
+  const d = new Date();
+  $('#uhr').textContent = String(d.getHours()).padStart(2,'0') + ':' + String(d.getMinutes()).padStart(2,'0');
+}
+setInterval(tick, 5000); tick();
+
+/* Laufband */
+(function(){
+  const spur = $('#spur');
+  const text = TICKER.map(t => `<span>${t}&nbsp;&nbsp;+++&nbsp;&nbsp;</span>`).join('');
+  spur.innerHTML = text + text;
+  requestAnimationFrame(() => {
+    const breite = spur.scrollWidth / 2;
+    const sek = breite / 150;
+    const st = document.createElement('style');
+    st.textContent = `@keyframes lauf{from{transform:translateX(0)}to{transform:translateX(-${breite}px)}}`;
+    document.head.appendChild(st);
+    spur.style.animation = `lauf ${sek}s linear infinite`;
+  });
+})();
+
+/* Bausteine */
+const teil = {
+  zahlen: z => `<div class="zahlen">${z.map(([b,l]) => `<div><b>${b}</b><span>${l}</span></div>`).join('')}</div>`,
+  balken: b => `<div class="balken">${b.map(([l,w]) => `<div class="lab">${l}</div><div class="spur"><div class="fuell" data-w="${w}"></div></div><div class="wert">${w} %</div>`).join('')}</div>`,
+  zeilen: z => `<div class="zeilen">${z.map(([l,r]) => `<div><span class="l">${l}</span><span class="r">${r}</span></div>`).join('')}</div>`,
+  punkte: p => `<ol class="punkte">${p.map(x => `<li><span>${x}</span></li>`).join('')}</ol>`,
+};
+
+function knieGrafik(){
+  const schritte = ['Knie hält','„Nur fünf Minuten“','Spielt durch','Knie kaputt','Operation','Reha'];
+  const cx = 280, cy = 310, r = 232;
+  const knoten = schritte.map((s,i) => {
+    const w = (-90 + i*60) * Math.PI/180;
+    return `<div class="knoten" style="left:${Math.round(cx + r*Math.cos(w)*0.72)}px;top:${Math.round(cy + r*Math.sin(w))}px">${s}</div>`;
+  }).join('');
+  return `<figure><div class="kreis">
+    <svg viewBox="0 0 560 620" aria-hidden="true"><ellipse cx="${cx}" cy="${cy}" rx="${r*0.72}" ry="${r}" fill="none" stroke="#3a3a3a" stroke-width="4" stroke-dasharray="14 12"/></svg>
+    ${knoten}
+    <div class="mitte"><small>Durchlauf</small><b id="runde">7</b></div>
+  </div></figure>`;
+}
+
+function taktikGrafik(){
+  const leute = [[130,360,''],[205,520,''],[420,520,''],[310,610,''],[490,360,'Wegi']];
+  const pfeile = leute.map(([x,y]) => {
+    const dx = 310-x, dy = 170-y, l = Math.hypot(dx,dy), ux = dx/l, uy = dy/l;
+    return `<line x1="${x+ux*24}" y1="${y+uy*24}" x2="${310-ux*44}" y2="${170-uy*44}" stroke="#ffd90f" stroke-width="5" marker-end="url(#spitze)"/>`;
+  }).join('');
+  const punkte = leute.map(([x,y,n]) => `<circle cx="${x}" cy="${y}" r="17" fill="#fff"/>${n ? `<text x="${x+26}" y="${y+10}" font-size="34" fill="#fff" font-weight="700">${n}</text>` : ''}`).join('');
+  return `<figure><svg viewBox="-10 0 660 680" width="540" height="556" role="img" aria-label="Taktiktafel: alle Pfeile zeigen zu Tobi">
+    <defs><marker id="spitze" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#ffd90f"/></marker></defs>
+    <rect x="70" y="40" width="480" height="610" fill="#141414" stroke="#fff" stroke-width="4"/>
+    <line x1="70" y1="345" x2="550" y2="345" stroke="#fff" stroke-width="3"/>
+    <circle cx="310" cy="345" r="62" fill="none" stroke="#fff" stroke-width="3"/>
+    <rect x="200" y="40" width="220" height="74" fill="none" stroke="#fff" stroke-width="3"/>
+    <rect x="200" y="576" width="220" height="74" fill="none" stroke="#fff" stroke-width="3"/>
+    ${pfeile}${punkte}
+    <path d="M505 380 q46 40 6 82 q-34 30 12 62" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="8 8" marker-end="url(#spitze)"/>
+    <text x="532" y="478" font-size="30" fill="#e6e6e6">Ferse</text>
+    <circle cx="310" cy="170" r="40" fill="#ffd90f"/>
+    <text x="310" y="182" font-size="32" font-weight="700" text-anchor="middle" fill="#000">Tobi</text>
+    <circle cx="34" cy="560" r="17" fill="none" stroke="#fff" stroke-width="4"/>
+    <text x="0" y="612" font-size="28" font-weight="700" fill="#fff">Schüdi</text>
+    <text x="0" y="644" font-size="26" fill="#e6e6e6">(Knie)</text>
+  </svg></figure>`;
+}
+
+function baue(m){
+  const s = document.createElement('section');
+  if (m.art === 'vorspann'){
+    s.className = 'seg vorspann';
+    s.innerHTML = `<div class="text"><div class="sterne">★★★</div><img src="img/logo.jpg" alt=""><h1>${m.kopf}</h1><p class="sub">${m.sub}</p></div>`;
+    return s;
+  }
+  let grafik = '';
+  if (m.bild) grafik = `<figure class="foto${m.quer ? ' quer' : ''}"><div class="rahmen"><img src="${m.bild}" alt=""></div><figcaption>Quelle: @rauschebartserben</figcaption></figure>`;
+  if (m.art === 'knie') grafik = knieGrafik();
+  if (m.art === 'taktik') grafik = taktikGrafik();
+  s.className = 'seg' + (grafik ? ' mit-bild' : '') + (m.eil ? ' eil' : '');
+  s.innerHTML = `<div class="text">
+      <div class="tag">${m.tag}</div>
+      <h1><span class="zeile">${m.kopf}</span>${m.art === 'dementi' ? '<span class="stempel">Dementi</span>' : ''}</h1>
+      ${m.sub ? `<p class="sub">${m.sub}</p>` : ''}
+      ${m.zahlen ? teil.zahlen(m.zahlen) : ''}
+      ${m.balken ? teil.balken(m.balken) : ''}
+      ${m.zeilen ? teil.zeilen(m.zeilen) : ''}
+      ${m.punkte ? teil.punkte(m.punkte) : ''}
+      ${m.notiz ? `<p class="notiz">${m.notiz}</p>` : ''}
+    </div>${grafik}`;
+  return s;
+}
+
+function passeAn(s){
+  const h1 = s.querySelector('h1'), text = s.querySelector('.text');
+  if (!h1 || s.classList.contains('vorspann')) return;
+  let g = 132;
+  h1.style.fontSize = g + 'px';
+  while (g > 60 && (text.scrollHeight > text.clientHeight + 1 || h1.offsetHeight > g*0.95*3 + 6)){
+    g -= 4; h1.style.fontSize = g + 'px';
+  }
+}
+
+function nachlauf(m, s){
+  s.querySelectorAll('.fuell').forEach(f => requestAnimationFrame(() => requestAnimationFrame(() => f.style.width = f.dataset.w + '%')));
+  if (m.art === 'knie'){
+    const k = [...s.querySelectorAll('.knoten')], rd = s.querySelector('#runde');
+    let i = 0, runde = 7;
+    k[0].classList.add('an');
+    nebenuhren.push(setInterval(() => {
+      k[i].classList.remove('an');
+      i = (i+1) % k.length;
+      if (i === 0){ runde++; rd.textContent = runde; }
+      k[i].classList.add('an');
+    }, 1100));
+  }
+  if (m.art === 'dementi'){
+    nebenuhren.push(setTimeout(() => {
+      s.classList.add('dementi');
+      s.querySelector('.sub').textContent = m.korrektur;
+      klang([[196,0,.5],[185,.0,.5],[147,.25,.6]], 0.14);
+    }, 6000));
+  }
+}
+
+function zeige(i, sofort){
+  clearTimeout(uhrwerk); nebenuhren.forEach(t => { clearTimeout(t); clearInterval(t); }); nebenuhren = [];
+  nr = (i + liste.length) % liste.length;
+  const m = liste[nr];
+  const tausche = () => {
+    inhalt.innerHTML = '';
+    const s = baue(m);
+    inhalt.appendChild(s);
+    passeAn(s);
+    nachlauf(m, s);
+  };
+  if (sofort || ruhig) tausche();
+  else {
+    wisch.animate([{transform:'translateX(-101%)'},{transform:'translateX(0)',offset:.45},{transform:'translateX(0)',offset:.55},{transform:'translateX(101%)'}],{duration:760,easing:'cubic-bezier(.6,0,.3,1)'});
+    setTimeout(tausche, 370);
+  }
+  if (m.art === 'vorspann') jingle(); else if (m.eil) signal();
+  const dauer = (m.dauer || STANDARD_DAUER) * 1000;
+  const f = $('#fortschritt');
+  f.getAnimations().forEach(a => a.cancel());
+  f.animate([{width:'0'},{width:'100%'}],{duration:dauer,easing:'linear',fill:'forwards'});
+  if (pausiert) f.getAnimations().forEach(a => a.pause());
+  else uhrwerk = setTimeout(() => zeige(nr+1), dauer);
+}
+
+/* Ton */
+let ac = null, ton = true;
+function klang(noten, laut = 0.1){
+  if (!ac || !ton) return;
+  const t0 = ac.currentTime + 0.05;
+  noten.forEach(([f, start, dauer]) => {
+    const o = ac.createOscillator(), g = ac.createGain(), fl = ac.createBiquadFilter();
+    o.type = 'sawtooth'; o.frequency.value = f;
+    fl.type = 'lowpass'; fl.frequency.value = 1700;
+    g.gain.setValueAtTime(0.0001, t0+start);
+    g.gain.linearRampToValueAtTime(laut, t0+start+0.02);
+    g.gain.exponentialRampToValueAtTime(0.0001, t0+start+dauer);
+    o.connect(fl).connect(g).connect(ac.destination);
+    o.start(t0+start); o.stop(t0+start+dauer+0.05);
+  });
+}
+const jingle = () => klang([[392,0,.2],[523,.2,.2],[659,.4,.2],[784,.6,.9],[523,.6,.9],[659,.6,.9],[392,.6,.9],[196,.6,.9]]);
+const signal = () => klang([[784,0,.14],[1047,.14,.4],[523,.14,.4]], 0.07);
+
+/* Steuerung */
+function starte(mitVollbild){
+  if (laeuft) return;
+  laeuft = true;
+  try { ac = new (window.AudioContext || window.webkitAudioContext)(); } catch(e){}
+  if (mitVollbild && document.documentElement.requestFullscreen) document.documentElement.requestFullscreen().catch(() => {});
+  $('#start').remove();
+  zeige(0, true);
+}
+function pause(){
+  pausiert = !pausiert;
+  buehne.classList.toggle('pausiert', pausiert);
+  if (pausiert){ clearTimeout(uhrwerk); $('#fortschritt').getAnimations().forEach(a => a.pause()); }
+  else zeige(nr, true);
+}
+$('#los').addEventListener('click', () => starte(true));
+addEventListener('keydown', e => {
+  if (!laeuft){ if (e.key === 'Enter' || e.key === ' '){ e.preventDefault(); starte(true); } return; }
+  if (e.key === ' '){ e.preventDefault(); pause(); }
+  else if (e.key === 'ArrowRight') zeige(nr+1);
+  else if (e.key === 'ArrowLeft') zeige(nr-1);
+  else if (e.key.toLowerCase() === 'f'){ document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen().catch(() => {}); }
+  else if (e.key.toLowerCase() === 'm'){ ton = !ton; }
+});
+/* Für Tests: index.html#12 springt direkt zu Meldung 12 */
+if (location.hash.length > 1){ starte(false); zeige(parseInt(location.hash.slice(1),10) || 0, true); pause(); }
+</script>
+</body>
+</html>
