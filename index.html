@@ -64,6 +64,9 @@ body{
   padding:8px 22px 5px;margin-bottom:26px;
 }
 .seg.eil .tag{background:var(--rot);color:var(--weiss)}
+.seg.gross{background:var(--rot)}
+.seg.gross .tag{background:var(--weiss);color:var(--rot);animation:blink .6s steps(2,start) 8}
+.seg.gross .sub{color:var(--weiss)}
 h1{
   font-size:132px;line-height:.95;font-weight:700;
   font-variation-settings:"wdth" 75,"wght" 700;font-stretch:75%;
@@ -183,6 +186,7 @@ figure figcaption{position:relative;font-size:26px;color:var(--hell);margin-top:
 @media (prefers-reduced-motion:reduce){
   #kopf .live i{animation:none}
   .balken .fuell{transition:none}
+  .seg.gross .tag{animation:none}
 }
 </style>
 </head>
@@ -236,7 +240,7 @@ const MELDUNGEN = [
     balken:[['„Welches Training?“',44],['„Muss mich für die JHV schonen“',31],['„Dachte, das war ein Scherz“',13],['„Miniskus“ (der Coach)',12]],
     notiz:'Befragt wurden alle, die erreichbar waren. Also drei.' },
 
-  { eil:true, tag:'Eilmeldung',
+  { eil:true, gross:true, dauer:14, tag:'+++ Eilmeldung +++',
     kopf:'Legionär kurzfristig nach Graz einberufen',
     sub:'Die Absage kam heute. Der Verein prüft, ob Graz eine Ablöse zahlt. Die Mannschaft wünscht geschlossen „einen leiwanden Abend“ zurück.',
     zahlen:[['1','Einberufung, kurzfristig'],['0 €','Ablöse aus Graz'],['1','Sessel frei']] },
@@ -263,6 +267,11 @@ const MELDUNGEN = [
     kopf:'Coach Miniskus',
     zahlen:[['1.','Platz auf jeder Tanzfläche'],['11','Zwergenkicker hören auf ihn'],['0','Knie in Reserve']],
     notiz:'Schüdi lobt die Trainingsbeteiligung seiner Zwergenkicker: „Die kommen wenigstens.“ Hauptberuflich bleibt er dem Haubis treu.' },
+
+  { tag:'Blitzumfrage',
+    kopf:'Was sagt der Kader zur Absage aus Graz?',
+    balken:[['„Wer zahlt jetzt seine Runde?“',38],['„Graz? Ist das nicht Ausland?“',27],['„Einberufen? Von wem?“',22],['„Welcher Legionär?“',13]],
+    notiz:'Der Legionär selbst war für eine Stellungnahme nicht erreichbar. Er ist in Graz.' },
 
   { tag:'Geschichte', bild:'img/otto.jpg',
     kopf:'Historiker bestätigen: letzter Pflichtsieg 1865',
@@ -295,6 +304,11 @@ const MELDUNGEN = [
     sub:'Gery saniert im Siebten den Familienbetrieb. Aus Rotlicht wird Co-Working, aus der Bar eine Hafermilch-Bar.',
     zahlen:[['7.','Bezirk, wo sonst'],['3','Lastenräder im Plan'],['0','Parkplätze']] },
 
+  { eil:true, tag:'Eilmeldung',
+    kopf:'Graz lehnt Ablöse für den Legionär ab',
+    sub:'Die Antwort aus Graz: „Ihr könnt ihn gern wieder abholen.“ Der Vorstand berät. Den freien Sessel bekommt bis auf Weiteres der Elefant.',
+    zahlen:[['0 €','Ablöse'],['1','Elefant am Sessel'],['2 h','Fahrzeit, sagt das Navi']] },
+
   { tag:'Bilanz',
     kopf:'13 Turniere, 13 Mal dabei gewesen',
     zahlen:[['13','Teilnahmen'],['13:0','in der dritten Halbzeit'],['2011','zuletzt alle pünktlich']] },
@@ -316,6 +330,11 @@ const MELDUNGEN = [
     kopf:'Der Legionär',
     zahlen:[['1','echter Profi im Kader'],['0','Anwesenheit bei der JHV 2026'],['0','Kabelrollen übrig']],
     notiz:'Bensch spielt als Einziger noch in einer Kampfmannschaft. Heute leider auswärts: kurzfristig nach Graz einberufen.' },
+
+  { tag:'Liveschaltung',
+    kopf:'Schaltung nach Graz bricht ab',
+    sub:'Die Redaktion wollte den Legionär live zuschalten. Er hebt nicht ab. Experten vermuten dahinter einen leiwanden Abend.',
+    zahlen:[['7','Anrufversuche'],['0','abgehoben'],['1','Mailbox, sehr freundlich']] },
 
   { tag:'Marktwerte',
     kopf:'Kaderwert fällt unter eine Kiste Bier',
@@ -361,7 +380,7 @@ const MELDUNGEN = [
 
   { tag:'Jahreshauptversammlung',
     kopf:'Die Tagesordnung im Überblick',
-    punkte:['Begrüßung','Bier','Bericht des Coach (Knie)','Bier','Entlastung der Ferse','Allfälliges','Bier','Neuwahl von Tobi zu Tobi'] },
+    punkte:['Begrüßung','Bier','Verlesung der Absage aus Graz','Bericht des Coach (Knie)','Bier','Entlastung der Ferse','Allfälliges','Bier','Neuwahl von Tobi zu Tobi'] },
 
   { tag:'Spielerkarte',
     kopf:'Das Inventar',
@@ -375,6 +394,10 @@ const MELDUNGEN = [
     kopf:'Der Scheiben-Sheriff',
     zahlen:[['110 %','Einsatz bei allem'],['1','Riesenburger bezwungen'],['USA','Reichweite der Scheibe']],
     notiz:'Koch kennt nur zwei Gänge: Vollgas und Schlafen. Dazwischen ist er der netteste Mensch im Kader.' },
+
+  { tag:'Disziplinarausschuss',
+    kopf:'Urteil im Fall Graz',
+    zeilen:[['Vergehen','kurzfristig einberufen worden'],['Strafe','eine Runde für alle'],['Fällig','beim nächsten Wiedersehen'],['Mildernd','hat sehr lieb geschrieben'],['Berufung','zwecklos']] },
 
   { art:'dementi', eil:true, tag:'Eilmeldung',
     kopf:'Ferscherlkönig trifft mit der Ferse',
@@ -392,14 +415,16 @@ const MELDUNGEN = [
 ];
 
 const TICKER = [
+  'EIL: Legionär kurzfristig nach Graz einberufen – Verein fordert Ablöse',
   'Training abgesagt: nur drei Zusagen',
   'Schwarze Kabelrolle weiter verschwunden – Legionär: „I war nur Jausn holn“',
-  'Legionär kurzfristig nach Graz einberufen – Verein fordert Ablöse',
+  'Graz bestätigt: „Er ist da. Wir wissen auch nicht, warum“',
   'Coach Miniskus: „Das Knie fühlt sich gut an“ – Ärzte in Alarmbereitschaft',
   'Ferscherlkönig kündigt an: „Heuer mach ich eins mit der Ferse“',
   'Lebensversicherung kurz am Buffet – Wettanbieter setzen Quote auf Sieg aus',
   'Dauerbrenner lacht über eigenen Witz – Messgeräte schlagen aus',
   'Inventur abgeschlossen: Stühle 40, Tische 12, Schmölli 1',
+  'Sessel des Legionärs vorübergehend an den Elefanten vergeben',
   'Hauptmieter verlängert WG-Vertrag um weitere 15 Jahre',
   'Rutenhalter meldet Fang des Jahres: ein Ball im Tor',
   'Scheiben-Sheriff fordert Zulassung von Scheiben im Strafraum',
@@ -410,11 +435,13 @@ const TICKER = [
   'Legionär wünscht aus Graz „einen leiwanden Abend“ – Kader: „Hätt er selber haben können“',
   'Marktwert des Kaders erstmals unter einer Kiste Bier',
   'FIVA gratuliert zum Jahrhunderttitel',
+  'Suchtrupp Richtung Graz gestartet – kam bis zur Schank',
   'Trainingslager 2027: Wirt bestätigt Reservierung',
   'Gerücht: Spieler beim Laufen gesehen – Verein dementiert',
   'Otto Heinrich Rauschbart (†) laut Leistungstest weiterhin fitter als der Kader',
   'Elefant besteht Medizincheck, Coach Miniskus nicht',
   'Haubis meldet Semmel-Engpass nach Krisensitzung',
+  'Disziplinarausschuss: Legionär zahlt beim nächsten Mal die Runde',
   'Kevin lässt grüßen – Absender weiter unbekannt',
   'Vorstand rät: Handy-Akku für später aufheben',
   'Rausch&Bart: Management dementiert nichts',
@@ -517,7 +544,7 @@ function baue(m){
   if (m.qr) grafik = `<figure class="foto qr"><div class="rahmen"><img src="${m.qr}" alt="QR-Code"></div><figcaption>Handykamera draufhalten</figcaption></figure>`;
   if (m.art === 'knie') grafik = knieGrafik();
   if (m.art === 'taktik') grafik = taktikGrafik();
-  s.className = 'seg' + (grafik ? ' mit-bild' : '') + (m.eil ? ' eil' : '');
+  s.className = 'seg' + (grafik ? ' mit-bild' : '') + (m.eil ? ' eil' : '') + (m.gross ? ' gross' : '');
   s.innerHTML = `<div class="text">
       <div class="tag">${m.tag}</div>
       <h1><span class="zeile">${m.kopf}</span>${m.art === 'dementi' ? '<span class="stempel">Dementi</span>' : ''}</h1>
@@ -579,7 +606,7 @@ function zeige(i, sofort){
     wisch.animate([{transform:'translateX(-101%)'},{transform:'translateX(0)',offset:.45},{transform:'translateX(0)',offset:.55},{transform:'translateX(101%)'}],{duration:760,easing:'cubic-bezier(.6,0,.3,1)'});
     setTimeout(tausche, 370);
   }
-  if (m.art === 'vorspann') jingle(); else if (m.eil) signal();
+  if (m.art === 'vorspann') jingle(); else if (m.gross) alarm(); else if (m.eil) signal();
   const dauer = (m.dauer || STANDARD_DAUER) * 1000;
   const f = $('#fortschritt');
   f.getAnimations().forEach(a => a.cancel());
@@ -605,6 +632,7 @@ function klang(noten, laut = 0.1){
   });
 }
 const jingle = () => klang([[392,0,.2],[523,.2,.2],[659,.4,.2],[784,.6,.9],[523,.6,.9],[659,.6,.9],[392,.6,.9],[196,.6,.9]]);
+const alarm = () => klang([0, .5, 1].flatMap(t => [[784,t,.14],[1047,t+.14,.3],[523,t+.14,.3]]), 0.07);
 const signal = () => klang([[784,0,.14],[1047,.14,.4],[523,.14,.4]], 0.07);
 
 /* Steuerung */
